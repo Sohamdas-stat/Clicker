@@ -233,12 +233,27 @@ $('#backup').onchange=async e=>{
  }),'primary'),button('Cancel',()=>dialog.close()));
  }catch(error){notify(error.message)}
 };
+function installGuide(){
+ const steps=el('ol',null,'install-steps');
+ for(const text of [
+  'In Safari, tap Share. If it’s hidden, open Safari’s menu first.',
+  'Scroll down and tap Add to Home Screen.',
+  'Turn on Open as Web App if shown, then tap Add.'
+ ])steps.append(el('li',text));
+ show('Install on iPhone',steps,
+  el('p','If you opened Clicker inside another app, open this page in Safari first.'),
+  button('Got it',()=>dialog.close(),'primary'));
+}
 $('#options').onclick=()=>{
  const items=[
   button('Import counters',()=>{dialog.close();$('#backup').click()}),
   button('Export backup',exportFile)
  ];
- show('Clicker',...items,el('h3','Version 1.1'),el('p','Saved on this device. Export a backup before clearing website data or removing Clicker.'));
+ const installed=navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+ if(/iPhone/i.test(navigator.userAgent) && !installed){
+  items.push(button('Install app',installGuide,'primary'));
+ }
+ show('Clicker',...items,el('h3','Version 1.2'),el('p','Saved on this device. Export a backup before clearing website data or removing Clicker.'));
 };
 $('#close').onclick=()=>dialog.close();
 $('#add').onclick=add;

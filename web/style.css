@@ -66,3 +66,8 @@ section h3{font-size:15px;margin:15px 0;color:#516181}
 [role=status]:not(:empty){position:fixed;bottom:12%;background:#142449;color:white;border-radius:14px;padding:14px;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;z-index:2}
 .days button.primary{padding:0}
 @media(max-width:350px){.info{padding:10px}.toggle{gap:3px;font-size:12px}.adjust{padding-inline:3px;gap:3px}}
+
+.install-steps{padding-left:1.5em;line-height:1.45}
+.install-steps li{margin-block:12px;padding-left:4px}
+.install-steps li::marker{font-weight:700;color:var(--blue)}
+.install-steps+p{color:#516181;font-size:14px;line-height:1.45}
