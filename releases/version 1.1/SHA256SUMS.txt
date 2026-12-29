@@ -1,0 +1,5 @@
+355e457f27c09efa3d95b63664ad713252b1b604d9d3a7b7ab5346605e3834a0  android/Clicker-1.0.0.apk
+a0ec40fcd1bf52ca56e00c6bc794197e18ab65fe0f5979bdf7b2a05c9100f885  android/Clicker-android-1.0.0-source.zip
+cd4bfebc66abf11989ef0ba306152e042c37ac743085cb316c401e4afa4db32a  ios/Clicker-1.0.0-unsigned.ipa
+b4fda644b6cf47475e858410956720409106480c510430ed0cd7d5fe27040018  ios/Clicker-ios-1.0.0-source.zip
+c07838545385510cc862cab00eda78e93560249d8340b2fc0a57f59e35828c27  web/Clicker-web-1.1-source.zip

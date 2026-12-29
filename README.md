@@ -10,7 +10,10 @@ Each collection includes the source files for all three platforms, a signed Andr
 
 | Collection | Web | iOS | Android |
 |---|---|---|---|
+| [1.1 · Latest](releases/version%201.1/) | [Arrow logo, 12 colors, reusable counter names](releases/version%201.1/web/) | [1.0.0 unchanged](releases/version%201.1/ios/) | [1.0.0 unchanged](releases/version%201.1/android/) |
 | [1.0](releases/version%201.0/) | [Original web app](releases/version%201.0/web/) | [1.0.0 unsigned](releases/version%201.0/ios/) | [1.0.0 signed](releases/version%201.0/android/) |
+
+Collection numbers group snapshots across platforms. The web app still displays 1.0.0 internally.
 
 ## Source
 
