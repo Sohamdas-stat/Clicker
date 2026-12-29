@@ -15,10 +15,15 @@ struct Backup: FileDocument {
     FileWrapper(regularFileWithContents: data)
   }
 }
-let palette = ["blue", "green", "purple", "rose", "amber", "slate"]
+let palette = [
+  "teal", "green", "ocean", "blue", "indigo", "purple", "plum", "rose", "brick", "amber", "slate",
+  "navy",
+]
 func shade(_ key: String) -> Color {
-  let rgb = [0x193f91, 0x14583f, 0x59308b, 0x912f50, 0x84500f, 0x35465d][
-    palette.firstIndex(of: key) ?? 0]
+  let rgb = [
+    0x007971, 0x227346, 0x076489, 0x3459c9, 0x4338a4, 0x783fa9, 0x973972, 0xbc3255, 0xad4034,
+    0x995508, 0x485e76, 0x1e3558,
+  ][palette.firstIndex(of: key) ?? 3]
   return Color(
     red: Double(rgb >> 16) / 255, green: Double(rgb >> 8 & 255) / 255, blue: Double(rgb & 255) / 255
   )
@@ -45,9 +50,15 @@ struct Home: View {
   }
   var body: some View {
     VStack {
-      HStack(spacing: 18) {
-        (Text("Click") + Text("er·").foregroundColor(.indigo)).font(.largeTitle.bold())
-        Spacer()
+      HStack(spacing: 12) {
+        Image("Pointer").resizable().frame(width: 36, height: 36).accessibilityHidden(true)
+        HStack(alignment: .firstTextBaseline, spacing: 0) {
+          (Text("Click") + Text("er").foregroundColor(.indigo)).font(
+            .system(size: 33, weight: .bold)
+          ).lineLimit(1).minimumScaleFactor(0.6)
+          Rectangle().fill(Color.indigo).frame(width: 6, height: 6).padding(.leading, 1)
+        }.accessibilityElement(children: .ignore).accessibilityLabel("Clicker")
+        Spacer(minLength: 0)
         Button("Calendar", systemImage: "calendar") { calendar = true }
         Button("Add counter", systemImage: "plus") { update { $0.add() } }
           .frame(width: 44, height: 44).foregroundStyle(.white).background(
@@ -132,6 +143,7 @@ struct Card: View {
   @State private var renaming = false
   @State private var deleting = false
   @State private var history = false
+  @State private var choosingColor = false
   @State private var invalid = false
   @FocusState private var focused: Bool
   func change(_ action: (inout Counter) throws -> Void) {
@@ -152,7 +164,7 @@ struct Card: View {
     } label: {
       Image(systemName: direction > 0 ? "plus" : "minus").font(.title3.bold())
         .frame(maxWidth: .infinity, minHeight: 46).background(
-          .white.opacity(0.16), in: RoundedRectangle(cornerRadius: 12))
+          .black.opacity(0.12), in: RoundedRectangle(cornerRadius: 12))
     }.accessibilityLabel(direction > 0 ? "Increase" : "Decrease")
   }
   var body: some View {
@@ -176,11 +188,7 @@ struct Card: View {
               name = c.name
               renaming = true
             }
-            Menu("Change color", systemImage: "paintpalette") {
-              ForEach(palette, id: \.self) { key in
-                Button(key.capitalized) { change { $0.color = key } }
-              }
-            }
+            Button("Change color", systemImage: "paintpalette") { choosingColor = true }
             Button("Delete counter", systemImage: "trash", role: .destructive) { deleting = true }
           } label: {
             Image(systemName: "ellipsis").frame(width: 44, height: 44)
@@ -190,9 +198,10 @@ struct Card: View {
           adjust(-1)
           if c.advanced {
             TextField("5", text: $amount).focused($focused).keyboardType(.numberPad)
-              .multilineTextAlignment(.center).foregroundStyle(.black).frame(
+              .multilineTextAlignment(.center).foregroundStyle(.white).frame(
                 maxWidth: .infinity, minHeight: 46
-              ).background(.white, in: RoundedRectangle(cornerRadius: 10)).accessibilityLabel(
+              ).background(.black.opacity(0.22), in: RoundedRectangle(cornerRadius: 10))
+              .accessibilityLabel(
                 "Amount")
           }
           adjust(1)
@@ -210,14 +219,17 @@ struct Card: View {
             Image(systemName: c.advanced ? "switch.2" : "slider.horizontal.3")
           }
           .font(.subheadline.bold()).frame(maxWidth: .infinity, maxHeight: .infinity)
-          .background(c.advanced ? .white : .white.opacity(0.06))
-          .foregroundStyle(c.advanced ? shade(c.color) : .white)
+          .background(Color.black.opacity(c.advanced ? 0.22 : 0.07))
+          .foregroundStyle(.white)
         }.accessibilityLabel("Advanced").accessibilityValue(c.advanced ? "On" : "Off")
       }.frame(maxWidth: .infinity)
     }.buttonStyle(.plain).foregroundStyle(.white).frame(height: 180)
       .background(shade(c.color)).clipShape(RoundedRectangle(cornerRadius: 21))
       .overlay(RoundedRectangle(cornerRadius: 21).strokeBorder(.black.opacity(0.32), lineWidth: 3))
       .onAppear { amount = String(c.step) }
+      .sheet(isPresented: $choosingColor) {
+        Swatches(selected: c.color) { key in change { $0.color = key } }
+      }
       .sheet(isPresented: $history) { HistorySheet(c: c) }
       .alert("Rename counter", isPresented: $renaming) {
         TextField("Name", text: $name)
@@ -286,5 +298,35 @@ struct CalendarSheet: View {
         Button("Done") { dismiss() }
       }
     }.presentationDetents([.fraction(0.83), .large])
+  }
+}
+
+struct Swatches: View {
+  let selected: String
+  let select: (String) -> Void
+  @Environment(\.dismiss) var dismiss
+  var body: some View {
+    NavigationStack {
+      ScrollView {
+        LazyVGrid(
+          columns: Array(repeating: GridItem(.flexible(), spacing: 14), count: 3), spacing: 14
+        ) {
+          ForEach(palette, id: \.self) { key in
+            Button {
+              select(key)
+              dismiss()
+            } label: {
+              RoundedRectangle(cornerRadius: 13).fill(shade(key)).frame(height: 55).overlay {
+                if selected == key {
+                  Image(systemName: "checkmark").bold().foregroundStyle(.white)
+                }
+              }
+            }.accessibilityLabel(key.capitalized).accessibilityValue(
+              selected == key ? "Selected" : "")
+          }
+        }.padding()
+      }.navigationTitle("Change color").navigationBarTitleDisplayMode(.inline)
+        .toolbar { Button("Done") { dismiss() } }
+    }.presentationDetents([.height(380), .large])
   }
 }

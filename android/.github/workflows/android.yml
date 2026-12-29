@@ -65,9 +65,9 @@ jobs:
         run: |
           ./gradlew assembleRelease
           mkdir -p release
-          cp app/build/outputs/apk/release/app-release.apk release/Clicker-1.0.0.apk
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose release/Clicker-1.0.0.apk
-          cd release && sha256sum Clicker-1.0.0.apk > SHA256SUMS.txt
+          cp app/build/outputs/apk/release/app-release.apk release/Clicker-1.1.0.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose release/Clicker-1.1.0.apk
+          cd release && sha256sum Clicker-1.1.0.apk > SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         if: env.CLICKER_KEYSTORE != ''
         with:

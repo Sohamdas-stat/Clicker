@@ -8,7 +8,7 @@ import java.util.*;
 
 /** Offline model, shared by Android and plain-Java tests. Every mutation is atomic. */
 public final class CounterStore {
-    public static final String[] COLORS = {"blue", "green", "purple", "rose", "amber", "slate"};
+    public static final String[] COLORS = {"teal","green","ocean","blue","indigo","purple","plum","rose","brick","amber","slate","navy"};
     public static final class Change {
         public final OffsetDateTime at;
         public final long delta;
@@ -53,7 +53,11 @@ public final class CounterStore {
     public synchronized long create() throws IOException {
         long id=nextId; long following=Math.addExact(id,1);
         TreeMap<Long,Counter> updated=new TreeMap<>(data);
-        updated.put(id,new Counter(id,"Counter "+id,0)); commit(updated,following); return id;
+        Set<String> names=new HashSet<>();
+        for(Counter card:data.values()) names.add(card.name.trim().toLowerCase(Locale.ROOT));
+        int n=1;
+        while(names.contains("counter "+n)) n++;
+        updated.put(id,new Counter(id,"Counter "+n,0)); commit(updated,following); return id;
     }
     public synchronized void adjust(long id,long delta) throws IOException {
         if(delta==0) throw new IllegalArgumentException("Choose a non-zero amount.");

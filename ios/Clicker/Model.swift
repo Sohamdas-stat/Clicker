@@ -45,7 +45,11 @@ struct Ledger: Codable {
   var cards: [Counter] = []
 
   mutating func add() {
-    cards.append(Counter(id: next, name: "Counter \(next)"))
+    let names = Set(
+      cards.map { $0.name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() })
+    var n = 1
+    while names.contains("counter " + String(n)) { n += 1 }
+    cards.append(Counter(id: next, name: "Counter " + String(n)))
     next += 1
   }
   mutating func merge(_ data: Data) throws {

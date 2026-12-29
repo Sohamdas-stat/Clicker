@@ -24,3 +24,17 @@ if CommandLine.arguments.count == 3 {
   try merged.backup().write(to: URL(fileURLWithPath: CommandLine.arguments[2]))
 }
 print("Passed")
+var sample = Ledger()
+sample.add()
+sample.add()
+sample.cards[0].name = "Reading"
+sample.cards[0].color = "teal"
+try sample.cards[0].adjust(-3)
+sample.add()
+precondition(sample.cards[2].name == "Counter 1" && sample.cards[2].id == 3)
+sample.cards.remove(at: 1)
+sample.add()
+precondition(sample.cards[2].name == "Counter 2")
+var imported = Ledger()
+try imported.merge(sample.backup())
+precondition(imported.cards[0].color == "teal" && imported.cards[0].value == -3)

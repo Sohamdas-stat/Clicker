@@ -58,8 +58,19 @@ public final class MainActivity extends Activity {
     }
     private void buildHeader() {
         LinearLayout header=row(); header.setGravity(Gravity.CENTER_VERTICAL); header.setPadding(0,dp(12),0,dp(12));
-        TextView brand=text("Clicker·",29,INK,true); SpannableString title=new SpannableString("Clicker·");
-        title.setSpan(new ForegroundColorSpan(BLUE),4,title.length(),0); brand.setText(title); brand.setContentDescription("Clicker");
+        ImageView logo=new ImageView(this);
+        logo.setImageResource(R.drawable.ic_launcher);
+        header.addView(logo,square(34));
+        TextView brand=text("Clicker.",28,INK,true);
+        SpannableString title=new SpannableString("Clicker.");
+        title.setSpan(new ForegroundColorSpan(BLUE),5,7,0);
+        android.graphics.drawable.ColorDrawable dot=new android.graphics.drawable.ColorDrawable(BLUE);
+        dot.setBounds(0,0,dp(5),dp(5));
+        title.setSpan(new android.text.style.ImageSpan(dot,android.text.style.ImageSpan.ALIGN_BASELINE),7,8,0);
+        brand.setPadding(dp(5),0,0,0);
+        brand.setSingleLine(true);
+        brand.setAutoSizeTextTypeUniformWithConfiguration(12,28,1,android.util.TypedValue.COMPLEX_UNIT_SP);
+        brand.setText(title); brand.setContentDescription("Clicker");
         header.addView(brand,new LinearLayout.LayoutParams(0,dp(52),1)); brand.setGravity(Gravity.CENTER_VERTICAL);
         ImageButton calendar=icon(R.drawable.ic_calendar,"Calendar",INK); calendar.setOnClickListener(v->showCalendar(YearMonth.now(),LocalDate.now())); header.addView(calendar,square(48));
         Button add=button("+","Add counter",INK,Color.WHITE); add.setTextSize(26); add.setOnClickListener(v->mutate(()->store.create())); header.addView(add,square(48));
@@ -120,11 +131,11 @@ public final class MainActivity extends Activity {
         Button menu=button("⋮","Options for "+c.name,Color.TRANSPARENT,Color.WHITE); menu.setTextSize(24); menu.setOnClickListener(v->counterOptions(menu,c.id)); tools.addView(menu,square(42));
         right.addView(tools,new LinearLayout.LayoutParams(-1,dp(42)));
         LinearLayout actions=row(); actions.setGravity(Gravity.CENTER); actions.setPadding(dp(6),0,dp(6),dp(4));
-        EditText amount=new EditText(this); amount.setText(Long.toString(c.step)); amount.setTextSize(16); amount.setTextColor(INK);
+        EditText amount=new EditText(this); amount.setText(Long.toString(c.step)); amount.setTextSize(16); amount.setTextColor(Color.WHITE);
         amount.setGravity(Gravity.CENTER); amount.setSingleLine(true); amount.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
         amount.setSelectAllOnFocus(true); amount.setContentDescription("Amount for "+c.name); amount.setPadding(dp(2),0,dp(2),0);
-        amount.setBackground(shape(Color.WHITE,Color.WHITE,1,8));
-        Button minus=button("−","Decrease "+c.name,0x22ffffff,Color.WHITE), plus=button("+","Increase "+c.name,0x22ffffff,Color.WHITE);
+        amount.setBackground(shape(0x33000000,0x80ffffff,1,8));
+        Button minus=button("−","Decrease "+c.name,0x1c000000,Color.WHITE), plus=button("+","Increase "+c.name,0x1c000000,Color.WHITE);
         minus.setTextSize(26); plus.setTextSize(26);
         actions.addView(minus,new LinearLayout.LayoutParams(0,dp(52),1));
         if(c.advanced) {
@@ -133,7 +144,7 @@ public final class MainActivity extends Activity {
         actions.addView(plus,new LinearLayout.LayoutParams(0,dp(52),1));
         minus.setOnClickListener(v->adjust(c,amount,false)); plus.setOnClickListener(v->adjust(c,amount,true));
         right.addView(actions,new LinearLayout.LayoutParams(-1,0,1));
-        Button advanced=button("Advanced  "+(c.advanced?"ON":"OFF"),"Advanced mode for "+c.name,c.advanced?Color.WHITE:Color.TRANSPARENT,c.advanced?fill:Color.WHITE);
+        Button advanced=button("Advanced  "+(c.advanced?"ON":"OFF"),"Advanced mode for "+c.name,c.advanced?0x33000000:0x11000000,Color.WHITE);
         advanced.setTextSize(12); advanced.setSelected(c.advanced); advanced.setOnClickListener(v->mutate(()->{
             long step=c.step; if(c.advanced&&!amount.getText().toString().isEmpty()) step=parseAmount(amount);
             store.options(c.id,!c.advanced,step);
@@ -176,10 +187,17 @@ public final class MainActivity extends Activity {
     private void chooseColor(long id) {
         LinearLayout box=column(); box.setPadding(dp(16),dp(8),dp(16),dp(16));
         AlertDialog dialog=new AlertDialog.Builder(this).setTitle("Change color").setView(box).setNegativeButton("Cancel",null).create();
-        for(String key:CounterStore.COLORS) {
-            Button choice=button(key.substring(0,1).toUpperCase(Locale.ROOT)+key.substring(1),key+" color",color(key),Color.WHITE);
+        String selected=store.get(id).color;
+        LinearLayout line=row();
+        for(int i=0;i<CounterStore.COLORS.length;i++) {
+            if(i%3==0) {line=row();box.addView(line,new LinearLayout.LayoutParams(-1,-2));}
+            String key=CounterStore.COLORS[i];
+            Button choice=button(key.equals(selected)?"✓":"",key+" color",color(key),Color.WHITE);
+            choice.setTextSize(22);
             choice.setOnClickListener(v->{if(mutate(()->store.color(id,key))) dialog.dismiss();});
-            LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,dp(48)); lp.bottomMargin=dp(6);box.addView(choice,lp);
+            LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,dp(52),1);
+            lp.setMargins(dp(5),dp(5),dp(5),dp(5));
+            line.addView(choice,lp);
         } dialog.show();
     }
     private void showHistory(long id) {
@@ -284,7 +302,23 @@ public final class MainActivity extends Activity {
     }
     private ImageButton icon(int resource,String description,int tint){ImageButton b=new ImageButton(this);b.setImageResource(resource);b.setImageTintList(android.content.res.ColorStateList.valueOf(tint));b.setContentDescription(description);b.setPadding(dp(10),dp(10),dp(10),dp(10));b.setBackground(shape(Color.TRANSPARENT,Color.TRANSPARENT,0,8));return b;}
     private GradientDrawable shape(int fill,int border,int stroke,int radius){GradientDrawable d=new GradientDrawable();d.setColor(fill);d.setCornerRadius(dp(radius));if(stroke>0)d.setStroke(dp(stroke),border);return d;}
-    private int color(String name){switch(name){case "green":return 0xff14583f;case "purple":return 0xff59308b;case "rose":return 0xff912f50;case "amber":return 0xff84500f;case "slate":return 0xff35465d;default:return 0xff193f91;}}
+    private int color(String name){
+        switch(name){
+            case "teal":return 0xff007971;
+            case "green":return 0xff227346;
+            case "ocean":return 0xff076489;
+            case "blue":return 0xff3459c9;
+            case "indigo":return 0xff4338a4;
+            case "purple":return 0xff783fa9;
+            case "plum":return 0xff973972;
+            case "rose":return 0xffbc3255;
+            case "brick":return 0xffad4034;
+            case "amber":return 0xff995508;
+            case "slate":return 0xff485e76;
+            case "navy":return 0xff1e3558;
+            default:return 0xff3459c9;
+        }
+    }
     private int darken(int c){return Color.rgb((int)(Color.red(c)*.65),(int)(Color.green(c)*.65),(int)(Color.blue(c)*.65));}
     private String signed(long value){return value>0?"+"+value:Long.toString(value);}
     @Override protected void onDestroy(){io.shutdown();super.onDestroy();}

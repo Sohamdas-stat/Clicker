@@ -58,4 +58,19 @@ public class CounterStoreTest {
         assertThrows(IOException.class,()->s.importFrom(new ByteArrayInputStream("1=garbage".getBytes(StandardCharsets.UTF_8))));
         assertArrayEquals(original,Files.readAllBytes(file));
     }
+    @Test public void reusesNamesButPreservesIdentityAndPalette() throws Exception {
+        CounterStore s=open();
+        long first=s.create(), second=s.create();
+        s.rename(first,"Reading");
+        long third=s.create();
+        assertEquals("Counter 1",s.get(third).name);
+        s.delete(second);
+        long fourth=s.create();
+        assertEquals("Counter 2",s.get(fourth).name);
+        assertTrue(fourth>third);
+        for(String color:CounterStore.COLORS){
+            s.color(first,color);
+            assertEquals(color,open().get(first).color);
+        }
+    }
 }
