@@ -1,4 +1,4 @@
-[Install the latest Clicker on iPhone using Safari](https://sohamdas-stat.github.io/clicker-pwa/)
+[Install the latest Clicker on iPhone using Safari](https://sohamdas-stat.github.io/clicker-pwa/install.html)
 
 Tap Share → Add to Home Screen → Add. Enable Open as Web App if shown.
 

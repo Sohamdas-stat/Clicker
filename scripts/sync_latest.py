@@ -15,7 +15,7 @@ if not re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+", tag):
     sys.exit("Expected a stable vMAJOR.MINOR.PATCH release")
 version = tag[1:]
 files = {"android": f"Clicker-{version}.apk", "ios": f"Clicker-{version}-unsigned.ipa"}
-payload = {"web/Install latest Clicker.url": b"[InternetShortcut]\r\nURL=https://sohamdas-stat.github.io/clicker-pwa/\r\n"}
+payload = {"web/Install latest Clicker.url": b"[InternetShortcut]\r\nURL=https://sohamdas-stat.github.io/clicker-pwa/install.html\r\n"}
 with tempfile.TemporaryDirectory() as tmp:
     gh("release", "download", tag, "--dir", tmp, "-p", "SHA256SUMS.txt",
        "-p", files["android"], "-p", files["ios"])

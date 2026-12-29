@@ -1,6 +1,6 @@
 # Clicker
 
-**[Install Clicker on iPhone](https://sohamdas-stat.github.io/clicker-pwa/)** · [Download for Android](https://github.com/Sohamdas-stat/Clicker-latest-release/tree/main/android)
+**[Install Clicker on iPhone](https://sohamdas-stat.github.io/clicker-pwa/install.html)** · [Download for Android](https://github.com/Sohamdas-stat/Clicker-latest-release/tree/main/android)
 
 On iPhone, open the link in Safari and choose **Share → Add to Home Screen → Add**. Enable **Open as Web App** if shown. Open the new icon once while online. The app stores counters on your device. Use **⋮ → Export backup** to transfer them.
 
