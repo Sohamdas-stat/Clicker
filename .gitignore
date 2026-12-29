@@ -1,0 +1,9 @@
+.work/
+.DS_Store
+*.jks
+*.keystore
+.signing/
+*.mobileprovision
+*.p12
+*.properties.backup
+counters-current.properties

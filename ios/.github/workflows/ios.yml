@@ -1,0 +1,26 @@
+name: Clicker iOS
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          swiftc Clicker/Model.swift Tests/main.swift -o check
+          ./check
+      - run: |
+          phone=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; print(next(d["udid"] for group in json.load(sys.stdin)["devices"].values() for d in group if d["name"].startswith("iPhone")))')
+          xcrun simctl boot "$phone"
+          xcodebuild -quiet -project Clicker.xcodeproj -scheme Clicker -destination "id=$phone" -configuration Debug -derivedDataPath out build
+          xcrun simctl bootstatus "$phone" -b
+          xcrun simctl install "$phone" out/Build/Products/Debug-iphonesimulator/Clicker.app
+          xcrun simctl launch "$phone" io.github.sohamdasstat.clicker
+          sleep 5
+          xcrun simctl io "$phone" screenshot screen.png
+          xcrun simctl terminate "$phone" io.github.sohamdasstat.clicker
+      - uses: actions/upload-artifact@v4
+        with:
+          name: iPhone
+          path: screen.png
