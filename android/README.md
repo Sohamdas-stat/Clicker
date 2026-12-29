@@ -4,7 +4,7 @@ A native, offline Android counter app written in Java. Based on Soham Das's Clic
 
 ## Download
 
-Open [the latest release](https://github.com/Sohamdas-stat/clicker-android/releases/latest) and download **Clicker-1.1.0.apk** to your Android phone. The repository is private, so sign into the GitHub account that has access.
+Open [the latest release](https://github.com/Sohamdas-stat/clicker-android/releases/latest) and download **Clicker-1.1.1.apk** to your Android phone. The repository is private, so sign into the GitHub account that has access.
 
 Open the APK and allow your browser or file manager to install this app when Android asks. No Google Play account is required to install the downloaded APK. Requires **Android 8.0 or later**. This is an Android APK, not an iPhone app.
 

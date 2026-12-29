@@ -1,6 +1,6 @@
 # Clicker for iPhone
 
-Version 1.1.0 · iOS 17 or later · SwiftUI
+Version 1.1.1 · iOS 17 or later · SwiftUI
 
 Use **+** to add a counter. Each card has independent controls, a custom step in Advanced mode, timestamped history and a menu for names, colors and deletion. The calendar shows daily net changes.
 
