@@ -1,0 +1,38 @@
+name: Sync latest downloads
+on:
+  release:
+    types: [published, released, edited]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: clicker-downloads
+jobs:
+  refresh:
+    if: github.event_name == 'workflow_dispatch' || !github.event.release.prerelease
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/checkout@v6
+        with:
+          repository: Sohamdas-stat/Clicker-latest-release
+          path: public-downloads
+          ref: main
+          ssh-key: ${{ secrets.CLICKER_DOWNLOADS_KEY }}
+      - name: Verify release packages and refresh both copies
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/sync_latest.py 'latest release' public-downloads
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          publish() {
+            git add -A -- android ios web
+            if ! git diff --cached --quiet; then
+              git commit -m 'Refresh latest Clicker downloads'
+              git push origin HEAD:main
+            fi
+          }
+          (cd 'latest release' && publish)
+          (cd public-downloads && publish)

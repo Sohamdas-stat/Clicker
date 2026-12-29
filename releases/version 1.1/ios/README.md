@@ -2,6 +2,6 @@
 
 Tap Share → Add to Home Screen → Add. Enable Open as Web App if shown.
 
-The native 1.1.0 IPA in this folder is unsigned. It requires Apple signing before installation. The source ZIP includes the Xcode project for iOS 17 or later.
+The native 1.1.1 IPA in this folder is unsigned. It requires Apple signing before installation. The source ZIP includes the Xcode project for iOS 17 or later.
 
-Source snapshot 6ddec3fa2caf07e8a0c99f029354df31c3428593
+Source snapshot b2705b20532b06f4ccb8feb8bf0f4d19c93ebafa

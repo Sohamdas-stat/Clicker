@@ -1,3 +1,3 @@
-[Download the signed Android 1.1.0 APK](Clicker-1.1.0.apk). Requires Android 8 or later.
+[Download the signed Android 1.1.1 APK](Clicker-1.1.1.apk). Requires Android 8 or later.
 
-Source snapshot f745ffe419fec9ce7b7e397e9bdf4e4246757455
+Source snapshot 97f4c48024dae79f54b929ce80883bd13e8669e4
